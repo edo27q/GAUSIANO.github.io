@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAUSSIANO - EDODIOSBOLA</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    overflow:hidden;
+    height:100vh;
+    width:100vw;
+    font-family:'Courier New','Lucida Console',monospace;
+    background: radial-gradient(circle at top left,#1a1410,#0b0a09);
+    position:relative;
+    color:#fff;
+  }
+
+  .center-ig{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    z-index:1000;
+    text-align:center;
+  }
+  .center-ig a{
+    padding:20px 40px;
+    font-size:2rem;
+    font-weight:900;
+    color:#1a1410;
+    background:#f2e8dc;
+    border-radius:12px;
+    text-decoration:none;
+    box-shadow:0 10px 40px rgba(0,0,0,0.5);
+    transition:0.3s;
+  }
+  .center-ig a:hover{
+    transform:scale(1.1) rotate(-2deg);
+    background:#e6dacb;
+    box-shadow:0 20px 60px rgba(0,0,0,0.7);
+  }
+
+  .letter{
+    position:absolute;
+    font-weight:900;
+    font-size:4rem;
+    pointer-events:none;
+    user-select:none;
+    transform-origin:center;
+    mix-blend-mode: lighten;
+    font-family: monospace;
+    transition: transform 0.1s, color 0.1s, left 0.1s, top 0.1s;
+  }
+
+  .flash{
+    position:absolute;
+    width:100px; height:100px;
+    border-radius:50%;
+    pointer-events:none;
+    opacity:0.2;
+    background: radial-gradient(circle, violet 0%, transparent 70%);
+    z-index:999;
+    animation:flashAnim 0.5s infinite;
+  }
+
+  @keyframes flashAnim{
+    0%{transform:scale(0.2);opacity:0.1;}
+    50%{transform:scale(1);opacity:0.4;}
+    100%{transform:scale(0.2);opacity:0.1;}
+  }
+</style>
+</head>
+<body>
+
+<div class="center-ig">
+  <a href="https://www.instagram.com/gausiano_/" target="_blank">@gausiano_</a>
+</div>
+
+<script>
+const names=["GAUSSIANO","EDODIOSBOLA","$"];
+const fonts=["Courier New","Lucida Console","Monospace","Impact","Trebuchet MS"];
+const body=document.body;
+
+const letters=[];
+
+// CREAR LETRAS REPARTIDAS POR TODA LA PANTALLA
+for(let i=0;i<100;i++){
+  const span=document.createElement("div");
+  span.className="letter";
+  span.textContent=names[Math.floor(Math.random()*names.length)];
+
+  const posX=Math.random()*90+5; // 5% a 95%
+  const posY=Math.random()*90+5; 
+  span.style.left=posX+"vw";
+  span.style.top=posY+"vh";
+
+  let size = (2+Math.random()*5);
+  span.style.fontSize=size+"rem";
+  span.style.fontFamily=fonts[Math.floor(Math.random()*fonts.length)];
+  span.style.color=`hsl(${Math.random()*360},80%,70%)`;
+
+  body.appendChild(span);
+  letters.push(span);
+
+  // Animación constante (convulsión)
+  setInterval(()=>{
+    span.style.transform=`rotate(${Math.random()*360}deg) scale(${0.5+Math.random()*2}) skew(${Math.random()*60-30}deg,${Math.random()*60-30}deg)`;
+    span.style.color=`hsl(${Math.random()*360},80%,70%)`;
+  },50);
+
+  // Hover interactivo
+  span.addEventListener("mouseenter", ()=>{
+    const origX=parseFloat(span.style.left);
+    const origY=parseFloat(span.style.top);
+    let intervalHover = setInterval(()=>{
+      span.style.left = origX + (Math.random()*10-5) + "vw";
+      span.style.top = origY + (Math.random()*10-5) + "vh";
+      span.style.transform = `rotate(${Math.random()*720-360}deg) scale(${0.5+Math.random()*2}) skew(${Math.random()*60-30}deg,${Math.random()*60-30}deg)`;
+      span.style.color=`hsl(${Math.random()*360},80%,70%)`;
+    },50);
+    span.addEventListener("mouseleave", ()=>{
+      clearInterval(intervalHover);
+    }, {once:true});
+  });
+}
+
+// FLASHES VIOLETAS
+for(let i=0;i<50;i++){
+  const flash=document.createElement("div");
+  flash.className="flash";
+  flash.style.left=Math.random()*100+"vw";
+  flash.style.top=Math.random()*100+"vh";
+  flash.style.width=(50+Math.random()*200)+"px";
+  flash.style.height=(50+Math.random()*200)+"px";
+  flash.style.opacity=Math.random()*0.3+0.1;
+  body.appendChild(flash);
+}
+</script>
+
+</body>
+</html>
+
